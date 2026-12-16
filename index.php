@@ -10,9 +10,10 @@
     ];
 
     $numleng=count($leng);
+    $year_actual = (int)date("Y");
 
     foreach ($leng as $len => $anio){
-        $tmp = 2026 - $anio;
+        $tmp = $year_actual - $anio;
         $html.=<<<HTML
             <div class="col-4">
                 <div class="card h-100">
