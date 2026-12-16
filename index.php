@@ -1,25 +1,27 @@
 <?php
-    $leng= [
-        "PHP",
-        "JavaScript",
-        "Python",
-        "Java",
-        "C",
-        "Kotlin",
-        "Pascal",
-        "C++",
-        "HTML"
+    $leng = [
+        "PHP" => 1995,
+        "Java" => 1995,
+        "Python" => 1991,
+        "JavaScript" => 1995,
+        "C" => 1972,
+        "Kotlin" => 2015,
+        "HTML" => 1990
     ];
 
     $numleng=count($leng);
 
-    foreach ($leng as $len){
+    foreach ($leng as $len => $anio){
+        $tmp = 2026 - $anio;
         $html.=<<<HTML
             <div class="col-4">
-                <div class="card">
+                <div class="card h-100">
                     <div class="card-body text-center">
                         <div class="display-6 text-primary">&lt;/&gt;</div>
-                        <h3 class="card-title">$len</h3>
+                            <h3 class="card-title">$len</h3>
+                            <p class="card-text text-secondary">Año de aparición</p>
+                            <p class="fs-4 fw-bold">$anio</p>
+                            <p class="card-text text-secondary">Hace $tmp años</p>
                     </div>
                 </div>
             </div>
@@ -44,7 +46,7 @@
 
 <div class="container mt-4">
 
-  <h1>Lenguajes de programación</h1>
+  <h1>Historia de los lenguajes</h1>
 
   <p>Tenemos <?=$numleng?> lenguajes en nuestro catálogo.</p>
 
