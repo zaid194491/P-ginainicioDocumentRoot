@@ -1,73 +1,45 @@
 <?php
-    $leng = [
-    "PHP" => [
-        "year" => 1995,
-        "descripcion" => "Desarrollo web en el servidor",
-        "imagen" => "img/php.svg",
-        "web" => "https://www.php.net"
-    ],
-    "Java" => [
-        "year" => 1995,
-        "descripcion" => "Aplicaciones multiplataforma",
-        "imagen" => "img/java.svg",
-        "web" => "https://www.java.com"
-    ],
-    "Python" => [
-        "year" => 1991,
-        "descripcion" => "Inteligencia artificial y automatización",
-        "imagen" => "img/python.svg",
-        "web" => "https://www.python.org"
-    ],
-    "JavaScript" => [
-        "year" => 1995,
-        "descripcion" => "Aplicaciones web interactivas",
-        "imagen" => "img/javascript.svg",
-        "web" => "https://developer.mozilla.org/es/docs/Web/JavaScript"
-    ],
-    "C" => [
-        "year" => 1972,
-        "descripcion" => "Programación de sistemas",
-        "imagen" => "img/c.svg",
-        "web" => "https://www.open-std.org/jtc1/sc22/wg14/"
-    ],
-    "Kotlin" => [
-        "year" => 2011,
-        "descripcion" => "Aplicaciones Android y multiplataforma",
-        "imagen" => "img/kotlin.svg",
-        "web" => "https://kotlinlang.org"
-    ],
-    "HTML" => [
-        "year" => 1990,
-        "descripcion" => "Desarrollo web y estructura",
-        "imagen" => "img/html.png",
-        "web" => "https://html.page"
-    ]
-];
+$raiz = $_SERVER['DOCUMENT_ROOT'];
+$ficheros = scandir($raiz);
+$cont_fich=0;
+$cont_dir=0;
+$icon="";
+$color="";
+$tipo="";
+$html="";
 
-    $numleng=count($leng);
+    foreach ($ficheros as $fich){
+        //de
+        if ($fich[0]== "."){
+            continue;
+        } elseif ($fich[0]== ".."){
+            continue;
+        }
 
-    foreach ($leng as $lang => $contenido){
+        if (is_dir("$raiz/$fich")) {
+            $cont_dir++;
+            $icon="📁";
+            $color="warning";
+            $tipo="Directorio";
+        }else{
+            $cont_fich++;
+            $icon="📄";
+            $color="primary";
+            $tipo="Fichero";
+        }
         $html.=<<<HTML
 
             <div class="col-4">
-                <div class="card h-100">
-                    <img src="{$contenido["imagen"]}"
-                        alt="$lang"
-                        class="card-img-top w-25 mx-auto mt-3">
-                    <div class="card-body text-center d-flex flex-column">
-                        <h3 class="card-title">$lang</h3>
+                <div class="card h-100 border-$color">
+                    <div class="card-body text-center">
+
+                        <div class="display-4">$icon</div>
+
+                        <h5 class="card-title">000_Presentacion</h5>
+
                         <p class="card-text text-secondary">
-                            Año de aparición: {$contenido["year"]}
+                            $tipo
                         </p>
-                        <p class="card-text">
-                            {$contenido["descripcion"]}
-                        </p>
-                        <a href="{$contenido["web"]}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="btn btn-primary mt-auto">
-                            Página oficial
-                        </a>
                     </div>
                 </div>
             </div>
@@ -92,15 +64,34 @@
 
 <div class="container mt-4">
 
-  <h1>Catálogo de lenguajes de programación</h1>
+  <h1>Explorador de ficheros</h1>
 
-  <p>Tenemos <?=$numleng?> lenguajes en nuestro catálogo.</p>
+  <p>Directorio: <?=$raiz?></p>
+    <div class="row g-3">
+        <div class="col-6">
+      <div class="card border-warning text-center">
+        <div class="card-body">
+          <h2><?=$cont_dir?></h2>
+          <p>Directorios</p>
+        </div>
+      </div>
+    </div>
+        
+    <div class="col-6">
+      <div class="card border-primary text-center">
+        <div class="card-body">
+          <h2><?=$cont_fich?></h2>
+          <p>Ficheros</p>
+        </div>
+      </div>
+    </div>
+    </div>
+    
+    <hr>
 
-  <hr>
-
-  <div class="row g-3">
-      <?=$html?>
-  </div>
+    <div class="row g-3">
+        <?=$html?>
+    </div>
 
 </div>
 
